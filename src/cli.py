@@ -443,7 +443,7 @@ Print informational (specify once) or debug (specify twice) messages on stderr.
     if args.horizon is not None:
         horizon = datetime.utcfromtimestamp(args.horizon)
     else:
-        horizon = datetime.now() - timedelta(minutes = args.safety_interval)
+        horizon = datetime.now() - timedelta(seconds = args.safety_interval)
     logger.debug(f'Horizon: {horizon}')
 
     logger.info('Reading repository.')
