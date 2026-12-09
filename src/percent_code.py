@@ -1,9 +1,10 @@
 from collections.abc import Iterable
 
-class PercentCode:
-    '''Percent coding operating on bytes.'''
 
-    def __init__(self, *, special: int = ord('%'), reserved: Iterable[int] = []):
+class PercentCode:
+    """Percent coding operating on bytes."""
+
+    def __init__(self, *, special: int = ord("%"), reserved: Iterable[int] = ()):
         self.special = special
         self.to_encode = frozenset([special] + list(reserved))
 
@@ -19,7 +20,7 @@ class PercentCode:
         for x in it:
             if x in self.to_encode:
                 yield self.special
-                yield from f'{x:02x}'.encode()
+                yield from f"{x:02x}".encode()
             else:
                 yield x
 

@@ -1,7 +1,8 @@
 import itertools
 from typing import Iterator, Optional, TypeVar
 
-T = TypeVar('T')
+T = TypeVar("T")
+
 
 def iter_inhabited(it: Iterator[T]) -> (bool, Iterator[T]):
     """
@@ -13,6 +14,7 @@ def iter_inhabited(it: Iterator[T]) -> (bool, Iterator[T]):
     except StopIteration:
         return (False, tuple())
     return (True, itertools.chain((x,), it))
+
 
 def iter_to_maybe(it: Iterator[T]) -> Optional[T]:
     try:
